@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CLD TERMINAL</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Courier New, monospace;
+    background:black;
+    color:#00ff00;
+    text-align:center;
+    overflow-x:hidden;
+}
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+.section{ padding:30px; }
+.hidden{ display:none; }
+
+h1{ color:red; letter-spacing:4px; }
+
+input, button, textarea{
+    padding:10px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+}
+button{
+    background:red;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#ff4444;
+}
+
+.database{
+    max-width:900px;
+    margin:auto;
+    text-align:left;
+}
+
+.database p{
+    cursor:pointer;
+    padding:6px;
+    transition:0.2s;
+}
+.database p:hover{
+    background:#111;
+}
+
+.low{ color:#00ff00; }
+.medium{ color:yellow; }
+.high{ color:red; }
+
+.popup{
+    display:none;
+    position:fixed;
+    top:15%;
+    left:50%;
+    transform:translateX(-50%);
+    background:#111;
+    padding:20px;
+    border:2px solid red;
+    width:400px;
+    color:white;
+    z-index:10;
+}
+</style>
+
+<script>
+
+let founderPass="FOUNDER2026";
+let memberPass="MEMBER2026";
+
+function login(){
+    let pass=document.getElementById("password").value;
+    if(pass===founderPass){
+        showSection("founder");
+    }
+    else if(pass===memberPass){
+        showSection("member");
+    }
+    else{
+        alert("ACCESS DENIED.");
+    }
+}
+
+function showSection(id){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("founder").classList.add("hidden");
+    document.getElementById("member").classList.add("hidden");
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function logout(){
+    showSection("login");
+}
+
+function showPopup(content){
+    document.getElementById("popupContent").innerHTML=content;
+    document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+function runCommand(){
+    let cmd=document.getElementById("cmd").value.toLowerCase();
+    let output=document.getElementById("output");
+
+    if(cmd==="omega"){
+        output.innerHTML="OMEGA FILE UNLOCKED 🔓";
+    }
+    else if(cmd==="reveal all"){
+        document.querySelectorAll(".low,.medium").forEach(el=>el.className="high");
+        output.innerHTML="All Threat Levels MAXED.";
+    }
+    else{
+        output.innerHTML="Unknown Command.";
+    }
+}
+
+// MATRIX EFFECT
+window.onload=function(){
+    var canvas=document.getElementById("matrix");
+    var ctx=canvas.getContext("2d");
+    canvas.height=window.innerHeight;
+    canvas.width=window.innerWidth;
+    var letters="CLD0123456789";
+    letters=letters.split("");
+    var fontSize=14;
+    var columns=canvas.width/fontSize;
+    var drops=[];
+    for(var x=0;x<columns;x++) drops[x]=1;
+    function draw(){
+        ctx.fillStyle="rgba(0,0,0,0.05)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle="#0f0";
+        ctx.font=fontSize+"px monospace";
+        for(var i=0;i<drops.length;i++){
+            var text=letters[Math.floor(Math.random()*letters.length)];
+            ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+            if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)
+                drops[i]=0;
+            drops[i]++;
+        }
+    }
+    setInterval(draw,33);
+};
+</script>
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+    <h1>CLD TERMINAL</h1>
+    <input type="password" id="password" placeholder="Enter Access Key">
+    <br>
+    <button onclick="login()">ACCESS</button>
+</div>
+
+<!-- FOUNDER -->
+<div id="founder" class="section hidden">
+<h1>FOUNDER MODE</h1>
+
+<div class="database">
+<h2>FULL DATABASE 1–15</h2>
+
+<p onclick="showPopup('1. Agent Shadow<br>Build: Thin<br>Vibe: Elite<br>Lore: Great<br>Threat: HIGH')" class="high">1. Agent Shadow</p>
+
+<p onclick="showPopup('2. Agent Whisper X<br>Build: Thin<br>Vibe: Strategic<br>Lore: Strong<br>Threat: HIGH')" class="high">2. Agent Whisper X</p>
+
+<p onclick="showPopup('3. Advick<br>Build: Average<br>Vibe: Neutral<br>Lore: Weak<br>Threat: LOW')" class="low">3. Advick</p>
+
+<p onclick="showPopup('4. Devan<br>Build: Good<br>Vibe: Unstable<br>Lore: Bad<br>Threat: LOW')" class="low">4. Devan</p>
+
+<p onclick="showPopup('5. Hridaan<br>Build: Thin<br>Vibe: Loud<br>Lore: Bad<br>Threat: LOW')" class="low">5. Hridaan</p>
+
+<p onclick="showPopup('6. Vihaan<br>Build: Great<br>Vibe: Calm<br>Lore: Bad<br>Threat: LOW')" class="low">6. Vihaan</p>
+
+<p onclick="showPopup('7. Ishaan Mithun<br>Build: Weak<br>Vibe: Childish<br>Lore: Poor<br>Threat: LOW')" class="low">7. Ishaan Mithun</p>
+
+<p onclick="showPopup('8. Pragun<br>Build: Muscular<br>Vibe: Nerdy<br>Lore: Good<br>Threat: MEDIUM')" class="medium">8. Pragun</p>
+
+<p onclick="showPopup('9. Lohitaksha<br>Build: Muscular<br>Vibe: Intense<br>Lore: Great<br>Crush: Saanvika<br>Threat: HIGH')" class="high">9. Lohitaksha</p>
+
+<p onclick="showPopup('10. Vamshi<br>Build: Skinny<br>Vibe: Not Great<br>Lore: Bad<br>Crush: Aditi<br>Threat: MEDIUM')" class="medium">10. Vamshi</p>
+
+<p onclick="showPopup('11. Artha<br>Build: Muscular<br>Vibe: Energetic<br>Lore: Good<br>Threat: MEDIUM')" class="medium">11. Artha</p>
+
+<p onclick="showPopup('12. Haarika<br>Build: Balanced<br>Vibe: Energetic<br>Lore: Good<br>Threat: MEDIUM')" class="medium">12. Haarika</p>
+
+<p onclick="showPopup('13. Pramati<br>Build: Thin<br>Vibe: Soft<br>Lore: Good<br>Crush: Shourya<br>Threat: MEDIUM')" class="medium">13. Pramati</p>
+
+<p onclick="showPopup('14. Aditi<br>Build: Skinny<br>Vibe: Energetic<br>Lore: Developing<br>Threat: LOW')" class="low">14. Aditi</p>
+
+<p onclick="showPopup('15. Ashmi<br>Build: Skinny<br>Vibe: Nerdy<br>Lore: Chaotic<br>Threat: LOW')" class="low">15. Ashmi</p>
+
+</div>
+
+<div>
+<h3>Founder Console</h3>
+<input type="text" id="cmd" placeholder="Enter Command">
+<button onclick="runCommand()">EXECUTE</button>
+<p id="output"></p>
+</div>
+
+<button onclick="logout()">LOG OUT</button>
+</div>
+
+<!-- MEMBER -->
+<div id="member" class="section hidden">
+<h1>MEMBER TERMINAL</h1>
+<textarea placeholder="Request classified leak..."></textarea>
+<br>
+<button onclick="alert('Leak Request Submitted.')">SUBMIT</button>
+<br><br>
+<button onclick="logout()">LOG OUT</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+<div id="popupContent"></div>
+<br>
+<button onclick="closePopup()">CLOSE</button>
+</div>
+
+</body>
+</html>
